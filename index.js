@@ -139,6 +139,34 @@ async function run() {
       }
     });
 
+    // app.delete("/models/:id", async (req, res) => {
+    //   try {
+    //     const id = req.params.id;
+    //     const result = await modelCollection.deleteOne({
+    //       _id: new ObjectId(id),
+    //     });
+    //     res.send({ success: true, result });
+    //   } catch (err) {
+    //     console.error(err);
+    //     res.status(500).send({ success: false, message: "Delete failed" });
+    //   }
+    // });
+
+    app.put("/models/:id", async (req, res) => {
+      try {
+        const id = req.params.id;
+        const updatedData = req.body;
+        const result = await modelCollection.updateOne(
+          { _id: new ObjectId(id) },
+          { $set: updatedData }
+        );
+        res.send({ success: true, result });
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ success: false, message: "Update failed" });
+      }
+    });
+
     // Test Route
     app.get("/", (req, res) => {
       res.send("StudyMate server running!");
