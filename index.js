@@ -1,4 +1,3 @@
-// server.js
 const express = require("express");
 const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
@@ -16,9 +15,8 @@ app.use(express.json());
 
 const port = 3000;
 
-// ----------------------
 // MongoDB Connection
-// ----------------------
+
 const uri = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.kvdsln8.mongodb.net/?retryWrites=true&w=majority`;
 const client = new MongoClient(uri, {
   serverApi: {
@@ -41,9 +39,8 @@ const verifyToken = async (req, res, next) => {
   }
 };
 
-// ----------------------
 // Server Run Function
-// ----------------------
+
 async function run() {
   try {
     await client.connect();
@@ -53,9 +50,8 @@ async function run() {
     const modelCollection = db.collection("models");
     const requestCollection = db.collection("requests");
 
-    // ----------------------
     // GET all partner profiles with optional search using $regex
-    // ----------------------
+
     app.get("/models", async (req, res) => {
       try {
         const { search } = req.query;
@@ -71,9 +67,8 @@ async function run() {
       }
     });
 
-    // ----------------------
     // GET single partner profile
-    // ----------------------
+
     app.get("/models/:id", async (req, res) => {
       try {
         const partner = await modelCollection.findOne({
@@ -88,9 +83,8 @@ async function run() {
       }
     });
 
-    // ----------------------
     // Create partner profile
-    // ----------------------
+
     app.post("/models", async (req, res) => {
       try {
         const data = req.body;
@@ -105,9 +99,8 @@ async function run() {
       }
     });
 
-    // ----------------------
     // Update partner profile
-    // ----------------------
+
     app.put("/models/:id", async (req, res) => {
       try {
         const updatedData = req.body;
@@ -122,9 +115,8 @@ async function run() {
       }
     });
 
-    // ----------------------
     // Delete partner profile
-    // ----------------------
+
     app.delete("/models/:id", async (req, res) => {
       try {
         const result = await modelCollection.deleteOne({
@@ -137,10 +129,9 @@ async function run() {
       }
     });
 
-    // ----------------------
     // Send partner request (with message) and increment requestCount
     // Prevent duplicate requests
-    // ----------------------
+
     app.post("/requests", async (req, res) => {
       try {
         const { senderEmail, partnerId, message } = req.body;
@@ -178,9 +169,8 @@ async function run() {
       }
     });
 
-    // ----------------------
     // Get all requests sent by a user with partner info
-    // ----------------------
+
     app.get("/my-requests", async (req, res) => {
       try {
         const { senderEmail } = req.query;
