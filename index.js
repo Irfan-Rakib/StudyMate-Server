@@ -43,7 +43,7 @@ const verifyToken = async (req, res, next) => {
 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
     console.log("MongoDB connected successfully!");
 
     const db = client.db("StudyMateDB");
